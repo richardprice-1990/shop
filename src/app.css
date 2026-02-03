@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: .dark on html enables dark: variants */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Reduced motion: respect user preference */
+@custom-variant reduced-motion (&:where([data-reduced-motion], [data-reduced-motion] *));
+
+/* Clothing store theme: stone + amber (warm, natural, no green) */
+@theme {
+	/* Semantic tokens – light (default) */
+	--color-surface: var(--color-stone-50);
+	--color-surface-elevated: var(--color-stone-100);
+	--color-surface-muted: var(--color-stone-100);
+	--color-text: var(--color-stone-900);
+	--color-text-muted: var(--color-stone-600);
+	--color-text-subtle: var(--color-stone-500);
+	--color-border: var(--color-stone-200);
+	--color-primary: var(--color-amber-600);
+	/* Type scale (rem) */
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.25rem;
+	--text-2xl: 1.5rem;
+	--text-3xl: 2rem;
+	--text-4xl: 2.5rem;
+	--text-hero: clamp(2.75rem, 9vw, 4.5rem);
+	/* Spacing scale (for reference: 4 8 12 16 24 32 48 64) */
+	--radius-card: 1.5rem;
+	--radius-pill: 9999px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* Dark mode: swap semantic tokens when .dark is on html */
+:root.dark,
+.dark {
+	--color-surface: var(--color-stone-950);
+	--color-surface-elevated: var(--color-stone-900);
+	--color-surface-muted: var(--color-stone-800);
+	--color-text: var(--color-stone-100);
+	--color-text-muted: var(--color-stone-400);
+	--color-text-subtle: var(--color-stone-500);
+	--color-border: var(--color-stone-700);
+	--color-primary: var(--color-amber-400);
+}
+
+body {
+	font-family: 'DM Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+	background: var(--color-surface);
+	color: var(--color-text);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Headings: serif, with weight hierarchy (h1 bold, h2/h3 semibold) */
+h1,
+.font-heading {
+	font-family: 'Fraunces', Georgia, ui-serif, serif;
+	font-weight: 700;
+}
+h2,
+h3 {
+	font-family: 'Fraunces', Georgia, ui-serif, serif;
+	font-weight: 600;
+}
+
+/* Link tiers: default = neutral (secondary); .link-primary = amber (CTAs only) */
+a {
+	color: var(--color-text-muted);
+	text-decoration: underline;
+	text-decoration-color: transparent;
+	text-underline-offset: 0.2em;
+	transition:
+		color 0.2s ease,
+		text-decoration-color 0.2s ease,
+		transform 0.2s ease;
+}
+a:hover {
+	color: var(--color-amber-600);
+	text-decoration-color: var(--color-amber-600);
+}
+.dark a {
+	color: var(--color-stone-400);
+}
+.dark a:hover {
+	color: var(--color-amber-400);
+	text-decoration-color: var(--color-amber-400);
+}
+
+/* Primary-style links (hero CTA, etc.): no underline, use class for button-style only */
+.link-primary,
+a.btn-primary {
+	text-decoration: none;
+	color: inherit;
+}
+.link-primary:hover,
+a.btn-primary:hover {
+	text-decoration: none;
+}
+
+/* Focus: visible ring for keyboard users (and not when using mouse) */
+a:focus-visible,
+button:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-amber-500);
+}
+.dark a:focus-visible,
+.dark button:focus-visible {
+	box-shadow: 0 0 0 2px var(--color-stone-950), 0 0 0 4px var(--color-amber-400);
+}
+
+/* Reduced motion: disable transforms and long transitions */
+.reduced-motion *,
+[data-reduced-motion] * {
+	transition-duration: 0.01ms !important;
+}
+.reduced-motion .group-hover\:scale-105,
+.reduced-motion .hover\:scale-\[1\.02\],
+.reduced-motion .hover\:scale-\[1\.03\],
+[data-reduced-motion] .group-hover\:scale-105,
+[data-reduced-motion] .hover\:scale-\[1\.02\],
+[data-reduced-motion] .hover\:scale-\[1\.03\] {
+	transform: none !important;
+}
+
+/* Label / overline: uppercase, tracking, small */
+.text-label {
+	font-size: var(--text-sm);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* Hero gradient – light */
+.gradient-mesh {
+	background:
+		radial-gradient(ellipse 80% 50% at 50% -20%, var(--color-amber-100), transparent 60%),
+		radial-gradient(ellipse 50% 40% at 90% 60%, var(--color-amber-50), transparent 55%),
+		radial-gradient(ellipse 60% 40% at 100% 80%, var(--color-stone-100), transparent 50%),
+		var(--color-stone-50);
+}
+
+/* Hero gradient – dark */
+.dark .gradient-mesh {
+	background:
+		radial-gradient(ellipse 80% 50% at 50% -20%, var(--color-amber-900), transparent 55%),
+		radial-gradient(ellipse 50% 40% at 90% 60%, var(--color-amber-950), transparent 50%),
+		radial-gradient(ellipse 60% 40% at 100% 80%, var(--color-stone-900), transparent 50%),
+		var(--color-stone-950);
+}
+
+/* View Transitions API: short crossfade (reduced-motion handled in layout via startViewTransition skip) */
+::view-transition-old(main-content),
+::view-transition-new(main-content) {
+	animation-duration: 0.2s;
+}
